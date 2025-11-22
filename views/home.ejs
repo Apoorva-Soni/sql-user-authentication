@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <style>
+        body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1a1f3c, #b1cff9);
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+}
+
+h3 {
+    font-size: 1.5rem;
+    background-color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    margin-bottom: 25px;
+}
+
+button {
+    background-color: #bccee2;
+    color: rgb(0, 0, 0);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #404a55;
+    color:white;
+    transform: scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+    <h3>The Total Number of User are :<%= a %></h3>
+        <form action="/adduser" method="get">
+            <button>Join Us!</button>
+        </form>
+    <br>
+        <form method="get" action="/user">
+            <button>Show User</button>
+        </form>
+</body>
+</html>

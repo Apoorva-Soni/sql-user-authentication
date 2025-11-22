@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Users</title>
+    <style>
+    body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fa;
+    margin: 0;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+table {
+    border-collapse: collapse;
+    width: 60%;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background-color: #1a1f3c;
+    color: white;
+    text-align: left;
+    padding: 12px;
+    font-size: 1rem;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    color: #333;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+th:first-child,
+td:first-child {
+    text-align: center;
+}
+
+caption {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+button {
+    background-color: #4A90E2;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #357ABD;
+    transform: scale(1.05);
+}
+
+button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.4);
+}
+
+h3 {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #1a1f3c; /* dark navy blue text */
+  text-align: center;
+  padding: 10px 0;
+  margin-bottom: 30px;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+}
+
+button {
+  background: linear-gradient(90deg, #1a1f3c, #2c3e50);
+  color: #f5d76e; /* soft gold text */
+  border: none;
+  padding: 12px 0;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  width: 100%;
+  max-width: 420px;
+  display: block;
+  margin: 25px auto 0 auto;
+  letter-spacing: 0.5px;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #2c3e50, #1a1f3c);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(26, 31, 60, 0.4);
+  transform: translateY(-2px);
+}
+
+
+    </style>
+</head>
+<body>
+    <table>
+        <tr>
+            <th>Id</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Edit Username</th>
+            <th>Delete Username</th>
+        </tr>
+        <% for( user of result){ %>
+            <tr>
+                <td><%= user.id %></td>
+                <td><%= user.username %></td>
+                <td><%= user.email %></td>
+                <td>
+                    <form method="get" action="/user/<%= user.id%>/edit">
+                        <button>Edit </button>
+                    </form>
+                </td>
+                <td>
+                    <form method="get" action="/user/<%= user.id%>/delete">
+                        <button>Delete</button>
+                    </form>
+                </td>
+            </tr>
+        <% } %>
+    </table>
+</body>
+</html>
+
+

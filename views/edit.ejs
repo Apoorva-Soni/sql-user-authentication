@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Username</title>
+    <style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #e8ecf1, #f9fafc);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100vh;
+  margin: 0;
+  color: #2c3e50;
+  padding-top: 60px;
+}
+
+h3 {
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: #1d3557;
+  border-bottom: 2px solid #dee2e6;
+  padding-bottom: 10px;
+  margin-bottom: 35px;
+  text-align: center;
+  width: 100%;
+  max-width: 420px;
+}
+
+form {
+  background: #ffffff;
+  padding: 40px 45px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: all 0.3s ease-in-out;
+}
+
+form:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+textarea {
+  resize: none;
+  height: 80px;
+  border-radius: 8px;
+  border: 1px solid #ccd6dd;
+  padding: 10px;
+  font-size: 1rem;
+  transition: 0.3s;
+  background-color: #f8f9fa;
+}
+
+textarea:focus,
+input:focus {
+  border-color: #457b9d;
+  box-shadow: 0 0 5px rgba(69, 123, 157, 0.3);
+  background-color: #ffffff;
+  outline: none;
+}
+
+input[type="password"] {
+  border-radius: 8px;
+  border: 1px solid #ccd6dd;
+  padding: 10px;
+  font-size: 1rem;
+  background-color: #f8f9fa;
+  transition: 0.3s;
+}
+
+h5 {
+  margin: 0;
+  font-weight: 500;
+  color: #495057;
+}
+
+button {
+  background: linear-gradient(90deg, #457b9d, #1d3557);
+  color: #fff;
+  border: none;
+  padding: 12px 0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  letter-spacing: 0.5px;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #1d3557, #457b9d);
+  box-shadow: 0 5px 15px rgba(29, 53, 87, 0.3);
+}
+</style>
+
+</head>
+<body>
+    <h3>You are about to edit  this user :<%= user.email%></h3>
+    <form method="post" action="/user/<%=user.id%>?_method=PATCH">
+        <textarea name="username"><%= user.username%></textarea>
+        <h5>Password:</h5>
+        <input placeholder="Enter pasword" type="password" name="password"></input>
+        <button>Edit </button>
+    </form>
+</body>
+</html>

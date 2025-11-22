@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add User</title>
+    <style>
+        /* Reset some default browser styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body styling */
+body {
+  background: linear-gradient(135deg, #1a1f3c, #a29bfe);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Form container */
+form {
+  background-color: #e0deed;
+  padding: 40px 50px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  width: 350px;
+  text-align: center;
+}
+
+/* Heading styles */
+h2 {
+  margin-bottom: 20px;
+  color: #2d3436;
+}
+
+h5 {
+  text-align: left;
+  color: #636e72;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+/* Input styling */
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #dfe6e9;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  border-color: #0984e3;
+  box-shadow: 0 0 5px rgba(9, 132, 227, 0.3);
+}
+
+/* Button styling */
+button {
+  margin-top: 25px;
+  width: 100%;
+  padding: 12px;
+  background: #1a1f3c;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background: #555e90;
+  transform: translateY(-2px);
+} 
+    </style></head>
+<body>
+   <form method="post" action="/adduser">
+      <h2>Add  New User </h2>
+      <h5>Username:</h5>
+        <input placeholder="Enter name" type="text" name="username"></input>
+        <h5>Email:</h5>
+        <input placeholder="Enter Email" type="email" name="email"></input>
+        <h5>Password:</h5>
+        <input placeholder="Enter pasword" type="password" name="password"></input>
+        <button>Add User</button>
+    </form>
+</body>
+</html>
